@@ -1,0 +1,4 @@
+# this is comment
+; this is comment
+msedge.exe	# comment
+msedge.exe	; comment

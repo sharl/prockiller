@@ -1,0 +1,4 @@
+darkdetect
+schedule
+pystray
+psutil
