@@ -100,7 +100,9 @@ class taskTray:
                 self.app.update_menu()
 
             if not self.enable:
-                return
+                if self.stop_event.wait(INTERVAL):
+                    break
+                continue
 
             for item in self.items:
                 if self.items[item]:
