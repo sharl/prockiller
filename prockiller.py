@@ -83,12 +83,10 @@ class taskTray:
     def toggleEnable(self):
         self.enable = not self.enable
         self.app.icon = self.icon[self.enable]
-        self.app.update_menu()
 
     def toggleItem(self, _, _item):
         item = str(_item)
         self.items[item] = not self.items[item]
-        self.app.update_menu()
 
     def doTask(self):
         while not self.stop_event.is_set():
