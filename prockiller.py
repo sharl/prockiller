@@ -7,7 +7,6 @@ import threading
 
 import darkdetect as dd
 import psutil
-import schedule
 from PIL import Image, ImageEnhance
 from pystray import Icon, Menu, MenuItem
 
@@ -92,35 +91,32 @@ class taskTray:
         self.app.update_menu()
 
     def doTask(self):
-        # rebuild menu when CONFIG changed
-        timestamp = os.path.getmtime(CONFIG)
-        if self.lastmod != timestamp:
-            self.lastmod = timestamp
-            self.app.menu = self.buildMenu()
-            self.app.update_menu()
-
-        if not self.enable:
-            return
-
-        for item in self.items:
-            if self.items[item]:
-                for proc in psutil.process_iter(['name']):
-                    if proc.info['name'] == item:
-                        print(f"process '{item}' found")
-                        try:
-                            proc.terminate()
-                            print(f"process '{item}' terminated")
-                        except psutil.NoSuchProcess:
-                            print(f"process '{item}' already not exist")
-                        except Exception as e:
-                            print(f"process '{item}': {e}")
-
-    def runSchedule(self):
-        schedule.every(INTERVAL).seconds.do(self.doTask)
-
         while not self.stop_event.is_set():
-            schedule.run_pending()
-            self.stop_event.wait(1)
+            # rebuild menu when CONFIG changed
+            timestamp = os.path.getmtime(CONFIG)
+            if self.lastmod != timestamp:
+                self.lastmod = timestamp
+                self.app.menu = self.buildMenu()
+                self.app.update_menu()
+
+            if not self.enable:
+                return
+
+            for item in self.items:
+                if self.items[item]:
+                    for proc in psutil.process_iter(['name']):
+                        if proc.info['name'] == item:
+                            print(f"process '{item}' found")
+                            try:
+                                proc.terminate()
+                                print(f"process '{item}' terminated")
+                            except psutil.NoSuchProcess:
+                                print(f"process '{item}' already not exist")
+                            except Exception as e:
+                                print(f"process '{item}': {e}")
+
+            if self.stop_event.wait(1):
+                break
 
     def stopApp(self):
         self.stop_event.set()
@@ -129,7 +125,7 @@ class taskTray:
     def runApp(self):
         self.stop_event.clear()
 
-        threading.Thread(target=self.runSchedule).start()
+        threading.Thread(target=self.doTask).start()
 
         self.app.run()
 
