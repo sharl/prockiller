@@ -1,0 +1,12 @@
+.exp/
+.flake8
+.venv/
+*.log
+*.png
+*.ps1
+*.sh
+*.spec
+Makefile
+__pycache__/
+build/
+dist/
