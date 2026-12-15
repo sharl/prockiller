@@ -4,7 +4,6 @@ import ctypes
 import io
 import os
 import threading
-import time
 
 import darkdetect as dd
 import psutil
@@ -20,14 +19,13 @@ PreferredAppMode = {
     'Light': 0,
     'Dark': 1,
 }
-
 # https://github.com/moses-palmer/pystray/issues/130
 ctypes.windll['uxtheme.dll'][135](PreferredAppMode[dd.theme()])
 
 
 class taskTray:
     def __init__(self):
-        self.running = False
+        self.stop_event = threading.Event()
         self.enable = True
         self.lastmod = None
 
@@ -120,19 +118,18 @@ class taskTray:
     def runSchedule(self):
         schedule.every(INTERVAL).seconds.do(self.doTask)
 
-        while self.running:
+        while not self.stop_event.is_set():
             schedule.run_pending()
-            time.sleep(1)
+            self.stop_event.wait(1)
 
     def stopApp(self):
-        self.running = False
+        self.stop_event.set()
         self.app.stop()
 
     def runApp(self):
-        self.running = True
+        self.stop_event.clear()
 
-        task_thread = threading.Thread(target=self.runSchedule)
-        task_thread.start()
+        threading.Thread(target=self.runSchedule).start()
 
         self.app.run()
 
