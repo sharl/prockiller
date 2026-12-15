@@ -1,4 +1,6 @@
 darkdetect
-schedule
-pystray
+pillow
 psutil
+pystray
+six
+xdg-base-dirs
