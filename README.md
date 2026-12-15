@@ -25,5 +25,5 @@ python prockiller.py
 
 ```powershell
 pip install pyinstaller
-pyinstaller "prockiller.py" "--onefile" "--noconsole" "--icon=Assets/sample.ico" "--exclude-module=PIL._avif" "--exclude-module=PIL._webp" "--exclude-module=PIL._imagingcms" "--exclude-module=PIL._imagingtk"
+pyinstaller "prockiller.py" "--onefile" "--noconsole" "--icon=Assets/sample.ico" "--exclude-module=PIL._avif" "--exclude-module=PIL._webp" "--exclude-module=PIL._imagingcms" "--exclude-module=PIL._imagingtk" "--add-data=Assets/sample.ico;Assets"
 ```
