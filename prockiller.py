@@ -9,9 +9,11 @@ import darkdetect as dd
 import psutil
 from PIL import Image, ImageEnhance
 from pystray import Icon, Menu, MenuItem
+from xdg_base_dirs import xdg_config_home
 
 TITLE = 'prockiller'
-CONFIG = 'list.txt'
+config = 'list.txt'
+CONFIG = xdg_config_home() / TITLE / config
 INTERVAL = 1
 
 PreferredAppMode = {
@@ -113,7 +115,7 @@ class taskTray:
                             except Exception as e:
                                 print(f"process '{item}': {e}")
 
-            if self.stop_event.wait(1):
+            if self.stop_event.wait(INTERVAL):
                 break
 
     def stopApp(self):
