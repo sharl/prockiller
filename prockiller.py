@@ -40,25 +40,31 @@ class taskTray:
         self.items = {
             # item: bool
         }
+        # prepare config
+        os.makedirs(xdg_config_home() / TITLE, exist_ok=True)
+        CONFIG.touch()
 
     def buildMenu(self):
         try:
             marks = ('#', ';')
             lines = []
-            with open(CONFIG) as fd:
-                for line in fd.read().strip().split('\n'):
-                    item = line.strip()
-                    # start marks as comment
-                    if item.startswith(marks):
-                        continue
-                    for mark in marks:
-                        if mark in item:
-                            item = item[:item.index(mark)].strip()
-                    if not item:
-                        continue
-                    lines.append(item)
-                    if item not in self.items:
-                        self.items[item] = True
+            try:
+                with open(CONFIG) as fd:
+                    for line in fd.read().strip().split('\n'):
+                        item = line.strip()
+                        # start marks as comment
+                        if item.startswith(marks):
+                            continue
+                        for mark in marks:
+                            if mark in item:
+                                item = item[:item.index(mark)].strip()
+                        if not item:
+                            continue
+                        lines.append(item)
+                        if item not in self.items:
+                            self.items[item] = True
+            except Exception:
+                pass
             # item deleted
             deleted = []
             for item in self.items:
